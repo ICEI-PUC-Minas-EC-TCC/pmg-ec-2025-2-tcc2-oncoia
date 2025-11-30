@@ -24,7 +24,11 @@ from decouple import config
 # Escolha o tipo de lesão: "MASS" ou "CALC"
 TIPO_LESÃO = "CALC" 
 # Escolha o tipo de segmentação/grafo: "SLIC" ou "DISF"
+<<<<<<< HEAD
 TIPO_SEGMENTAÇÃO = "SLIC" 
+=======
+TIPO_SEGMENTAÇÃO = "DISF" 
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 PASTA_FEATURES_MASS_SLIC = config("PASTA_FEATURES_MASS_SLIC")
 PASTA_FEATURES_MASS_DISF = config("PASTA_FEATURES_MASS_DISF")
@@ -59,7 +63,11 @@ if not PASTA_FEATURES:
 # ==============================================================================
 # conjunto de features
 MAX_DIM_A_TESTAR = 1024
+<<<<<<< HEAD
 N_NODES_A_TESTAR = 200
+=======
+N_NODES_A_TESTAR = 25  
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 # Parâmetros de Treinamento
 EPOCHS = 90
@@ -147,7 +155,11 @@ def salva_modelo_treinado(dim_folder_name):
     save_dir = os.path.join(
         diretorio_do_script, 
         "weights", 
+<<<<<<< HEAD
         f"BRM_{dim_folder_name}_{N_NODES_A_TESTAR}_{TIPO_SEGMENTAÇÃO}_{TIPO_LESÃO}.pth"
+=======
+        f"BRM_{dim_folder_name}_{N_NODES_A_TESTAR}_seed{RANDOM_SEED}.pth"
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
     )
 
     os.makedirs(os.path.dirname(save_dir), exist_ok=True)
@@ -163,10 +175,16 @@ def resgata_dados_treinamento(dim_folder_name):
     print("Iniciando Experimento com MLFlow")
     print(f"  - Carregando features de: {ARQUIVO_GRAFOS_PRONTOS}")
     return torch.load(ARQUIVO_GRAFOS_PRONTOS, weights_only=False)
+<<<<<<< HEAD
 
 def normalizar_features(lista_grafos, dim_folder_name):
     from sklearn.preprocessing import StandardScaler
     import joblib
+=======
+def normalizar_features(lista_grafos):
+    from sklearn.preprocessing import StandardScaler
+
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
     # --- NORMALIZAÇÃO DE FEATURES ---
     print("Normalizando as features dos nós...")
 
@@ -175,6 +193,7 @@ def normalizar_features(lista_grafos, dim_folder_name):
     scaler = StandardScaler()
     scaler.fit(all_node_features.numpy())
 
+<<<<<<< HEAD
     # Salva o scaler para uso futuro no mesmo lugar dos pesos do modelo
     diretorio_do_script = os.path.dirname(os.path.abspath(__file__))
     caminho_scaler = os.path.join(diretorio_do_script, "weights", f"scaler_{dim_folder_name}_{N_NODES_A_TESTAR}_{TIPO_SEGMENTAÇÃO}_{TIPO_LESÃO}.joblib")
@@ -183,6 +202,8 @@ def normalizar_features(lista_grafos, dim_folder_name):
 
     print(f"Scaler salvo em {caminho_scaler}")
     # -----------------------
+=======
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
     for data in lista_grafos:
         data.x = torch.from_numpy(scaler.transform(data.x.numpy())).float()
     print("Normalização concluída.")
@@ -212,7 +233,11 @@ def main():
     lista_grafos = resgata_dados_treinamento(dim_folder_name)
     
 
+<<<<<<< HEAD
     lista_grafos = normalizar_features(lista_grafos, dim_folder_name)
+=======
+    lista_grafos = normalizar_features(lista_grafos)
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
     print(lista_grafos[0])
     try:

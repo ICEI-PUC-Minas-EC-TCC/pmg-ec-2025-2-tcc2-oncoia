@@ -9,7 +9,11 @@ from tqdm import tqdm
 from torch_geometric.data import Data
 from decouple import config
 from multiprocessing import Pool, cpu_count 
+<<<<<<< HEAD
 from prof.graph_utils import MG_superpixel_hierarchy, MG_superpixel_hierarchy_DISF
+=======
+from prof.graph_utils import MG_superpixel_hierarchy
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 class MultiGraphData(Data):
     def __inc__(self, key, value, *args, **kwargs):
@@ -27,7 +31,11 @@ class MultiGraphData(Data):
 # Escolha o tipo de lesão: "MASS" ou "CALC"
 TIPO_LESÃO = "MASS" 
 # Escolha o tipo de segmentação/grafo: "SLIC" ou "DISF"
+<<<<<<< HEAD
 TIPO_SEGMENTAÇÃO = "DISF" 
+=======
+TIPO_SEGMENTAÇÃO = "SLIC" 
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 # Lendo caminhos do arquivo .env 
 DATASET_IMAGES_PATH = config("DATASET_IMAGES_PATH")
@@ -71,8 +79,13 @@ NUM_WORKERS = 4  # <<-- AQUI VOCÊ DEFINE QUANTOS NÚCLEOS USAR
 if not ARQUIVO_MANIFEST or not DATASET_IMAGES_PATH or not PASTA_FEATURES:
     raise ValueError("ERRO: Verifique as variáveis de caminho no arquivo .env.")
 
+<<<<<<< HEAD
 LISTA_MAX_DIM = [1024]
 LISTA_N_NODES = [25, 50, 100, 200]
+=======
+LISTA_MAX_DIM = [512]
+LISTA_N_NODES = [25,50]
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 
 def pre_processar_imagem(caminho_final_encontrado, max_dim):
@@ -119,6 +132,7 @@ def processar_linha(args):
         if img_processada is None:
             return None
         
+<<<<<<< HEAD
         if TIPO_SEGMENTAÇÃO.upper() == "SLIC":
             h_feat, edges, edge_feat, pos, graph_idx, reduced_idx, n_graphs = MG_superpixel_hierarchy(
                 img_processada, n_nodes=n_nodes
@@ -128,6 +142,12 @@ def processar_linha(args):
                 img_processada, n_nodes=n_nodes
             ) 
 
+=======
+        h_feat, edges, edge_feat, pos, graph_idx, reduced_idx, n_graphs = MG_superpixel_hierarchy(
+            img_processada, n_nodes=n_nodes
+        )
+        
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
         # Cria o objeto de dados final
         data = MultiGraphData(
             x=torch.from_numpy(h_feat).type(torch.FloatTensor),

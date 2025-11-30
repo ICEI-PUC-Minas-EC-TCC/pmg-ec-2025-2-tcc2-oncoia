@@ -5,7 +5,10 @@ from features.gerar_features_rag import gerar_features
 
 
 from treino.treinar_com_brm import main
+<<<<<<< HEAD
 from treino.treinar_brm_loop import main as main_loop_brm
+=======
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 from treino.treinar_com_gatconv import main as main_gat
 
@@ -15,7 +18,10 @@ from treino.treinar_com_gatconv import main as main_gat
 from features.gerar_features_hierarquico import gerar_features_hierarquico
 
 from treino.treinar_higsi import main as main_higsi 
+<<<<<<< HEAD
 from treino.treinar_higsi_loop import main as main_higsi_loop
+=======
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 
 app = typer.Typer(help="Ferramenta de linha de comando para o projeto Onco-AI.")
@@ -42,6 +48,7 @@ def train_brm():
     """
     main()
     #main_sem()
+<<<<<<< HEAD
 @app.command("train_brm_loop")
 def train_brm_loop():
     """
@@ -55,6 +62,8 @@ def train_higsi_loop():
     Inicia o treinamento do modelo higsi com loop de feedback.
     """
     main_higsi_loop()
+=======
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 @app.command("train_gat")
 def train_gat():
@@ -63,7 +72,10 @@ def train_gat():
     """
     main_gat()
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 # @app.command("train_rf")
 # def train_rf():
 #     """

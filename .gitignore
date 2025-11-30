@@ -1,5 +1,17 @@
+<<<<<<< HEAD
 # Ignorar todas as pastas __pycache__ em qualquer nível
 **/__pycache__/
 
 # Ignorar todos os arquivos __init__.py
 **/__init__.py
+=======
+venv/**
+**/venv/**
+HIGSI-main/alteracao/.venv/**
+.venv/
+venv/
+HIGSI-main/.venv
+**/weights/**
+.venv/
+**/mlruns/**
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7

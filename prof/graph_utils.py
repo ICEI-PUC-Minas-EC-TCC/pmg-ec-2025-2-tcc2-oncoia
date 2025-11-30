@@ -17,6 +17,13 @@ from skimage.measure import find_contours, regionprops, label
 # Importação direta do DISF, agora que está instalado no venv
 try:
     import disf
+<<<<<<< HEAD
+=======
+    if hasattr(disf, 'compute_superpixels'):
+        print("Atributo 'compute_superpixels' encontrado no módulo 'disf'.")
+    else:
+        print("Atributo 'compute_superpixels' NÃO encontrado no módulo 'disf'.")
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 except ImportError as e:
     print(f"ERRO: Não foi possível importar o módulo 'disf'")
     print(f"Detalhes do erro: {e}")
@@ -606,6 +613,7 @@ def MG_superpixel_hierarchy(image, n_nodes, canonized=True):
     return h, edges.T, edge_features, h[:,3:], graph_index, np.zeros(graph_count), np.array([graph_count])
 
 
+<<<<<<< HEAD
 def MG_superpixel_hierarchy_DISF(image, n_nodes, canonized=True):
     """
     Gera a hierarquia de superpixels Multi-Graph (MG) usando o 
@@ -801,3 +809,5 @@ def MG_superpixel_hierarchy_DISF(image, n_nodes, canonized=True):
                         edge_features = np.append(edge_features, dist, axis=0)
                         
     return h, edges.T, edge_features, h[:,3:], graph_index, np.zeros(graph_count), np.array([graph_count])
+=======
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7

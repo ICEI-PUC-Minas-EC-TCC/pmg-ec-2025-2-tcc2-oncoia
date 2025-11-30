@@ -22,7 +22,11 @@ from decouple import config
 # Escolha o tipo de lesão: "MASS" ou "CALC"
 TIPO_LESÃO = "MASS" 
 # Escolha o tipo de segmentação/grafo: "SLIC" ou "DISF"
+<<<<<<< HEAD
 TIPO_SEGMENTAÇÃO = "DISF" 
+=======
+TIPO_SEGMENTAÇÃO = "SLIC" 
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 PASTA_FEATURES_MASS_SLIC = config("PASTA_FEATURES_MASS_HIGSI_SLIC")
 PASTA_FEATURES_MASS_DISF = config("PASTA_FEATURES_MASS_HIGSI_DISF")
@@ -54,8 +58,13 @@ if not PASTA_FEATURES:
 # ==============================================================================
 # --- PAINEL DE CONTROLE DO EXPERIMENTO ---
 # ==============================================================================
+<<<<<<< HEAD
 MAX_DIM_A_TESTAR = 1024
 N_NODES_A_TESTAR = 25 
+=======
+MAX_DIM_A_TESTAR = 512
+N_NODES_A_TESTAR = 50 
+>>>>>>> 3a438ba00265d49d12bbf4ec646fad6e5154e3b7
 
 EPOCHS = 150
 BATCH_SIZE = 16
