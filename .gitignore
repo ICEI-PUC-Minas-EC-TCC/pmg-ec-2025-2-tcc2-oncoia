@@ -1,0 +1,5 @@
+# Ignorar todas as pastas __pycache__ em qualquer nível
+**/__pycache__/
+
+# Ignorar todos os arquivos __init__.py
+**/__init__.py
